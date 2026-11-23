@@ -84,7 +84,8 @@ and the wiring as arguments.
    L3GD20 or an I3G4250D.
 2. The part has no ±1000 dps scale (§ 7.5, Table 30), so
    `gyro_set_range(GyroRange1000dps)` answers `false` and changes
-   nothing.
+   nothing; so do the ranges of devices-nv 0.4.0 below ±250 dps and at
+   ±4000 dps.
 3. A reading is converted at the scale it was taken in: the driver
    reads the scale and the sample in one transaction.
 4. At rest a reading is not exactly zero.  The part's zero-rate level is

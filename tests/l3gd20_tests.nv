@@ -291,3 +291,7 @@ fn test_every_range_has_its_data_sheet_step() [io, hw]
     test.assert_eq(l3gd20.fs_of_range(GyroRange500dps), 1)
     test.assert_eq(l3gd20.fs_of_range(GyroRange1000dps), -1)
     test.assert_eq(l3gd20.fs_of_range(GyroRange2000dps), 2)
+    // The ranges of the trait the part lacks.
+    test.assert_eq(l3gd20.fs_of_range(GyroRange125dps), -1)
+    test.assert_eq(l3gd20.fs_of_range(GyroRange4000dps), -1)
+    test.assert_eq(l3gd20.micro_dps_per_lsb(GyroRange125dps), 0)

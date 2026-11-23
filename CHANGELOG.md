@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 — 2026-11-23
+
+The package asks for embedded-hal-nv ^0.4.0 (was ^0.2.1) and devices-nv ^0.4.0 (was ^0.3.2), the minor of both trait packages that the other drivers and the board packages ask for, so one version of each serves a program that takes this package beside any of them.  Under the older ranges, a program that named this package and a driver on 0.4 stopped with "no version of 'embedded-hal-nv' satisfies every requirement".
+
+No signature of the package changed.  `GyroRange` of devices-nv 0.4.0 has five values more, and `fs_of_range` answers -1 and `micro_dps_per_lsb` 0 for those the part lacks, `GyroRange15dps`, `GyroRange31dps`, `GyroRange62dps`, `GyroRange125dps` and `GyroRange4000dps`; `gyro_set_range` refuses them without a bus access, as it refuses ±1000 dps.
+
+The STM32F3DISCOVERY's `tests/imu_probe.nv`, which drives this driver and lsm303agr-nv through the board's devices block, builds against the package: flash 39,076 B before and 40,944 B after, the growth being devices-nv 0.4.0's traits in the probe's image.
+
 ## 0.1.2 — 2026-10-28
 
 The dependency requirement is raised: `devices-nv` from ^0.2.0 to ^0.3.2.  The newest version of each builds with no migration warning under the 0.22.0 compiler, and the older one drew E2050, E2052 or E2055 warnings into this package's build.  The tests and the magnetometer wiring carry the new `en` field of `DeviceWiring`, which devices-nv 0.3 added.  No signature and no behaviour changed.

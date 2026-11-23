@@ -131,23 +131,25 @@ pub fn range_of_ctrl4(v: Int) -> GyroRange
         1 => GyroRange500dps
         _ => GyroRange2000dps
 
-// The FS bits for a range, or -1 for ±1000 dps, which the part lacks.
+// The FS bits for a range, or -1 for a range the part lacks: ±1000 dps,
+// the ranges of the trait below ±250 dps and ±4000 dps.
 pub fn fs_of_range(r: GyroRange) -> Int
     match r
         GyroRange250dps  => 0
         GyroRange500dps  => 1
-        GyroRange1000dps => -1
         GyroRange2000dps => 2
+        _                => -1
 
-// The sensitivity of a range in micro-dps per step (§ 2.1, Table 4).
-// The part's ±2000 dps step is 70 mdps, not 2000 over 2^15: the data
-// sheet's sensitivity is the one to use.
+// The sensitivity of a range in micro-dps per step (§ 2.1, Table 4), or 0
+// for a range the part lacks.  The part's ±2000 dps step is 70 mdps, not
+// 2000 over 2^15: the data sheet's sensitivity is the one to use.
 pub fn micro_dps_per_lsb(r: GyroRange) -> Int
     match r
         GyroRange250dps  => 8750
         GyroRange500dps  => 17500
         GyroRange1000dps => 35000
         GyroRange2000dps => 70000
+        _                => 0
 
 // The rate in hertz a CTRL_REG1 byte selects, 0 when PD is clear and
 // the part is powered down (§ 7.2, Table 21 and Table 22).
