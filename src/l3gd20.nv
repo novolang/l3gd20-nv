@@ -253,13 +253,10 @@ pub fn id_known(who: Int) -> Bool
 // the wiring has one, is made an input.  Answers whether the part is one
 // this driver drives and took every setting.
 pub fn start<B: SpiBus, G: GpioOut>(bus: B, gpio: G, w: DeviceWiring) -> Bool [hw]
-    let Some(cs) = w.cs else return false
-    // The output level first, then the mode, so the pin never drives low.
-    gpio.set(cs, 1)
-    gpio.mode(cs, 1)
-    if let Some(irq) = w.irq
-        gpio.mode(irq, 0)
-    bus.init(SPI_HZ, SPI_MODE)
+    // The chip select is driven high before it is made an output, so the pin
+    // never drives low.
+    if not dev_bus.wiring_spi_setup(bus, gpio, w, SPI_HZ, SPI_MODE)
+        return false
     // The part is an I2C target while chip select is high (§ 5), so
     // clock edges on the bus before the first select can leave its
     // interface mid-frame: on the bench, the first read after SPI traffic
@@ -275,8 +272,7 @@ pub fn start<B: SpiBus, G: GpioOut>(bus: B, gpio: G, w: DeviceWiring) -> Bool [h
 // The level of the part's DRDY/INT2 line on the board, 1 or 0, or -1
 // for a wiring with no interrupt pin.
 pub fn irq_level_of<G: GpioOut>(gpio: G, w: DeviceWiring) -> Int [hw]
-    let Some(irq) = w.irq else return -1
-    gpio.get(irq)
+    dev_bus.wiring_irq_level(gpio, w)
 
 // The part on a board: the SPI bus, the board's GPIO for the chip select
 // and the interrupt line, and the wiring.
