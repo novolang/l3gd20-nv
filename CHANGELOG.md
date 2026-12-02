@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5 — 2026-12-02
+
+### Changed
+
+- `axis` reads a signed 16-bit count with `bits.sign_extend` over `bytes.read_u16_le`, in place of devices-nv's `dev_sign_extend` over shifts.  No signature and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device.
+- The package has no device program of its own.  A probe that attaches the part, brings it up and reads a sample, built in a scratch package, is 10,656 bytes before and 10,616 after on nrf52840-dk, and 9,932 before and 9,900 after on nrf52-qemu.
+
 ## 0.1.4 — 2026-11-29
 
 The package asks for devices-nv ^0.4.1, which holds the bus set-up and the interrupt-level read that the package wrote for itself.
